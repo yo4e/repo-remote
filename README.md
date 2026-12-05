@@ -132,7 +132,9 @@ The standard Actions `GITHUB_TOKEN` is scoped to the control repository and cann
 6. Create the Issue label `repo-remote:command`.
 7. Optional: create an Actions repository variable `ALLOWED_ACTORS` containing a JSON array of additional GitHub logins. Leave it unset or use `[]` for owner-only operation.
 
-Keep the token on **Selected repositories**, prefer a short practical expiry, rotate it periodically, and revoke it immediately after suspected exposure. Do not widen it to **All repositories** merely to avoid maintaining repository selection.
+For occasional use, **create a token only when you need to run an operation that requires it**. Set a short expiration and replace the Actions secret `REPO_REMOTE_TOKEN` before running the operation. When the token expires, let it lapse; there is no need to renew it until the next use.
+
+Limit each token to **Selected repositories** and grant only the permissions required for the operation. Do not switch to **All repositories** for convenience. Revoke the token immediately if you suspect exposure.
 
 A future GitHub App authentication mode may reduce long-lived PAT blast radius, but its additional setup and implementation complexity are not justified for the current scale. It remains a future option rather than unfinished core work.
 
